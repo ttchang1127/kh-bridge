@@ -25,7 +25,7 @@ label{display:flex;gap:8px;align-items:center;padding:3px 0}i{width:14px;height:
 <div class="mk-filters"><label>顯示等級 <select id="mk-min"><option value="0">全部</option><option value="2">2 以上</option><option value="3" selected>3 以上</option><option value="4">4</option></select></label></div>
 <div class="ins-leg"><b id="mk-leg-t">D</b>　<span style="background:#3a9d5d"></span>1 <span style="background:#e3c13b"></span>2 <span style="background:#e8892e"></span>3 <span style="background:#d23c32"></span>4 <span style="background:#9aa3ab"></span>未評等</div>
 <div class="mk-actions"><output id="mk-count" aria-live="polite"></output><button id="mk-next" type="button" title="由等級高到低">下一個 ▶</button></div>
-<p class="ins-note">顏色依上面勾選的 D 或 U。圓圈內的數字是重疊的檢測點數，顏色取其中最高等級；點圓圈看清單，放大可分開。● 點位　○ 構件範圍。沒有 DERU 時，D 依描述 A～D 換算，U 為未評等。</p>
+<p class="ins-note">顏色依上面勾選的 D 或 U。每個檢測一個點，點一下看檢測資料；點太密時放大再點。● 點位　○ 構件範圍。沒有 DERU 時，D 依描述 A～D 換算，U 為未評等。</p>
 <ul id="mk-held" class="mk-held" hidden></ul>
 <h2>橋檢資料</h2>
 <p class="ins-note">點一下構件即可查看檢測紀錄。對應方式寫在每筆資料上方；標「推定」的，待檢測單位確認。</p>
@@ -144,9 +144,8 @@ function drawMk(){
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  cx.clearRect(0,0,w,h);hits=[];
  if(!$('mk-on').checked)return;
- const groups=[],radius=36*k,radius2=radius*radius;
- let selected=null;
- // Use a fixed distance on screen so groups spread out as the camera zooms in.
+ let selected=null;const pts=[];
+ // 每個檢測一個點（12/02 使用者指示不合併）；等級低的先畫，高的疊在上面。
  const projected=sel>=0&&!visible.has(sel)?[sel,...order]:order;
  for(const i of projected){
   const p=D.markers[i],Z=p.z*z,W=m[3]*p.x+m[7]*p.y+m[11]*Z+m[15];
@@ -155,16 +154,9 @@ function drawMk(){
   const y=(1-(m[1]*p.x+m[5]*p.y+m[9]*Z+m[13])/W)/2*h;
   if(x<0||y<0||x>w||y>h)continue;
   if(i===sel){selected={x,y,ids:[i],radius:12*k};continue}
-  const group=groups.find(g=>(g.x-x)**2+(g.y-y)**2<radius2);
-  if(group){
-   group.ids.push(i);group.v=Math.max(group.v,val(p));
-  }else groups.push({x,y,ids:[i],v:val(p)});
+  pts.push({x,y,ids:[i],radius:9*k});
  }
- for(const group of groups){
-  if(group.ids.length===1)drawPoint(group.x,group.y,group.ids[0],k);
-  else drawGroup(group,k);
-  hits.push({...group,radius:(group.ids.length===1?10:15)*k});
- }
+ for(let j=pts.length-1;j>=0;j--){drawPoint(pts[j].x,pts[j].y,pts[j].ids[0],k);hits.push(pts[j])}
  if(selected){
   drawPoint(selected.x,selected.y,sel,k);hits.push(selected);
  }
