@@ -9,10 +9,11 @@ label{display:flex;gap:8px;align-items:center;padding:3px 0}i{width:14px;height:
 .ins-box h3{font-size:14px;margin:0 0 4px}.ins-box .map{font-size:12px;color:#7a4a12;background:#fff4e2;border-radius:4px;padding:3px 6px;margin:4px 0}
 .ins-box table{border-collapse:collapse;width:100%;font-size:12px}.ins-box td,.ins-box th{border-bottom:1px solid #e2e9ee;padding:3px 4px;vertical-align:top;text-align:left}
 .g{display:inline-block;min-width:18px;text-align:center;border-radius:3px;color:#fff;font-weight:600}.gA{background:#3a9d5d}.gB{background:#c9a51f}.gC{background:#e8892e}.gD{background:#d23c32}</style><style>.mk-held{max-height:30vh;overflow:auto;padding-left:18px;font-size:12px}.mk-held li{cursor:pointer;color:#1a5a8c}
+.mk-mode{display:flex;gap:4px;margin:6px 0}.mk-mode label{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px;border:1px solid #c9d5dc;border-radius:5px;font-size:13px;cursor:pointer}.mk-mode label:has(input:checked){background:#146078;border-color:#146078;color:#fff;font-weight:600}
 .mk-filters{display:flex;flex-wrap:wrap;gap:2px 10px}.mk-filters label{font-size:12px;white-space:nowrap}#mk-count{font-size:12px;color:#455a64}
 .mk-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.mk-actions button{margin:0}.mk-legend{margin:5px 0;font-size:12px}.mk-legend .ins-leg{flex-wrap:wrap}
-.mk-group-list{list-style:none;margin:6px 0 0;padding:0}.mk-group-list button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:0 0 4px;text-align:left;font-size:12px}.mk-group-list button:hover,.mk-group-list button:focus-visible{background:#eef3f7}.mk-group-grades{flex:none;color:#4b1d61;font-variant-numeric:tabular-nums}.mk-group-back{font-size:12px}
-.mk-score{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0;font-size:12px}.mk-score strong{padding:3px 7px;border-radius:4px;color:#18232b}.mk-score .mk-u{color:#4b1d61}.deru tr.mk-part td:first-child{font-weight:700;box-shadow:inset 3px 0 #8444a1;background:#f3edf7}
+.mk-group-list{list-style:none;margin:6px 0 0;padding:0}.mk-group-list button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:0 0 4px;text-align:left;font-size:12px}.mk-group-list button:hover,.mk-group-list button:focus-visible{background:#eef3f7}.mk-group-grades{flex:none;color:#455a64;font-variant-numeric:tabular-nums}.mk-group-back{font-size:12px}
+.mk-score{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0;font-size:12px}.mk-score strong{padding:3px 7px;border-radius:4px;color:#18232b}.mk-score strong.on{outline:2px solid #146078}.deru tr.mk-part td:first-child{font-weight:700;box-shadow:inset 3px 0 #146078;background:#eef3f7}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in;background:#dde5ea}
 .ph-sec{font-size:12px;color:#5a6b75;margin:6px 0 2px}.deru{border-collapse:collapse;font-size:12px;margin:4px 0}.deru td,.deru th{border:1px solid #d5dfe5;padding:2px 6px;text-align:center}
 #mk-lightbox{position:fixed;inset:0;background:rgba(10,16,20,.88);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}#mk-lightbox img{max-width:92vw;max-height:80vh;border-radius:6px}#mk-lightbox .bar{color:#fff;margin-top:8px;display:flex;gap:10px;align-items:center}
@@ -20,18 +21,11 @@ label{display:flex;gap:8px;align-items:center;padding:3px 0}i{width:14px;height:
 <h1>觀海橋 v6</h1><div id="err"></div>
 <h2>檢測位置標記</h2>
 <label><input type="checkbox" id="mk-on" checked>顯示標記</label>
-<div class="mk-filters">
-  <label>D 篩選 <select id="mk-min"><option value="0">關閉</option><option value="2">D ≥ 2</option><option value="3" selected>D ≥ 3</option><option value="4">D = 4</option></select></label>
-  <label>U 篩選 <select id="mk-u-min"><option value="0">關閉</option><option value="2">U ≥ 2</option><option value="3" selected>U ≥ 3</option><option value="4">U = 4</option></select></label>
-</div>
-<div class="mk-actions"><output id="mk-count" aria-live="polite"></output><button id="mk-next" type="button" title="依 U 由高到低，同 U 再依 D 排序">下一個 ▶</button></div>
-<p class="ins-note">圓圈內的數字是檢測點數。點群組看清單，放大可分開查看。</p>
-<details class="mk-legend"><summary>圖例與篩選說明</summary>
-  <div class="ins-leg">D 劣化程度　<span style="background:#3a9d5d"></span>1 <span style="background:#e3c13b"></span>2 <span style="background:#e8892e"></span>3 <span style="background:#d23c32"></span>4 <span style="background:#9aa3ab"></span>未評等</div>
-  <div class="ins-leg">U 維修急迫性　<span style="background:#c8a7d5"></span>1 <span style="background:#a776bb"></span>2 <span style="background:#8444a1"></span>3 <span style="background:#581976"></span>4</div>
-  <p class="ins-note">單點內色為 D，紫色外圈為 U。群組小色點與外圈取各欄最高值。D 或 U 任一達門檻即顯示，兩項關閉可看全部。</p>
-  <p class="ins-note">● 點位　○ 構件範圍。無 DERU 時，D 依描述 A～D 換算（1～4），U 顯示「—」。</p>
-</details>
+<div class="mk-mode" role="radiogroup" aria-label="主顯示"><label><input type="radio" name="mk-mode" value="g" checked>D 劣化程度</label><label><input type="radio" name="mk-mode" value="u">U 維修急迫性</label></div>
+<div class="mk-filters"><label>顯示等級 <select id="mk-min"><option value="0">全部</option><option value="2">2 以上</option><option value="3" selected>3 以上</option><option value="4">4</option></select></label></div>
+<div class="ins-leg"><b id="mk-leg-t">D</b>　<span style="background:#3a9d5d"></span>1 <span style="background:#e3c13b"></span>2 <span style="background:#e8892e"></span>3 <span style="background:#d23c32"></span>4 <span style="background:#9aa3ab"></span>未評等</div>
+<div class="mk-actions"><output id="mk-count" aria-live="polite"></output><button id="mk-next" type="button" title="由等級高到低">下一個 ▶</button></div>
+<p class="ins-note">顏色依上面勾選的 D 或 U。圓圈內的數字是重疊的檢測點數，顏色取其中最高等級；點圓圈看清單，放大可分開。● 點位　○ 構件範圍。沒有 DERU 時，D 依描述 A～D 換算，U 為未評等。</p>
 <ul id="mk-held" class="mk-held" hidden></ul>
 <h2>橋檢資料</h2>
 <p class="ins-note">點一下構件即可查看檢測紀錄。對應方式寫在每筆資料上方；標「推定」的，待檢測單位確認。</p>
@@ -106,15 +100,14 @@ window.__ins={select,count:T.length,records:I.stats.records_attached};V.draw()})
 (()=>{const $=i=>document.getElementById(i),D=JSON.parse($('mkdata').textContent),V=window.__v;if(!V)return;
 const g=$('g'),cv=document.createElement('canvas');cv.id='mk';g.append(cv);const cx=cv.getContext('2d');
 const COL=['#9aa3ab','#3a9d5d','#e3c13b','#e8892e','#d23c32'];
-const URG=[null,'#c8a7d5','#a776bb','#8444a1','#581976'];
-const priority=(a,b)=>(D.markers[b].u??-1)-(D.markers[a].u??-1)||D.markers[b].g-D.markers[a].g||a-b;
+let mode='g';const val=p=>(mode==='u'?p.u:p.g)||0,oth=p=>(mode==='u'?p.g:p.u)||0;
+const INK=v=>v===2||v===0?'#1d2a33':'#fff';
+const priority=(a,b)=>val(D.markers[b])-val(D.markers[a])||oth(D.markers[b])-oth(D.markers[a])||a-b;
 let last=null,hits=[],sel=-1,order=[],visible=new Set(),shownGroup=null,framePending=false;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function applyFilters(){
- const d=+$('mk-min').value,u=+$('mk-u-min').value;
- order=D.markers.map((_,i)=>i).filter(i=>{
-  const p=D.markers[i];return (!d&&!u)||(d>0&&p.g>=d)||(u>0&&p.u!=null&&p.u>=u);
- }).sort(priority);
+ const t=+$('mk-min').value;
+ order=D.markers.map((_,i)=>i).filter(i=>!t||val(D.markers[i])>=t).sort(priority);
  visible=new Set(order);
  if(!visible.has(sel))sel=-1;
  $('mk-count').textContent=order.length+' 個標記';$('mk-next').disabled=order.length===0;
@@ -126,16 +119,13 @@ function drawPoint(x,y,i,k){
  const p=D.markers[i],selected=i===sel,r=(selected?6:3.8)*k;
  circle(x,y,r);
  if(p.shape==='ring'){
-  cx.lineWidth=2*k;cx.strokeStyle=COL[p.g];cx.setLineDash([2*k,1.5*k]);cx.stroke();cx.setLineDash([]);
+  cx.lineWidth=2.5*k;cx.strokeStyle=COL[val(p)];cx.setLineDash([2*k,1.5*k]);cx.stroke();cx.setLineDash([]);
  }else{
-  cx.fillStyle=COL[p.g];cx.fill();cx.lineWidth=k;cx.strokeStyle='#fff';cx.stroke();
- }
- if(URG[p.u]){
-  circle(x,y,r+2*k);cx.lineWidth=1.5*k;cx.strokeStyle=URG[p.u];cx.stroke();
+  cx.fillStyle=COL[val(p)];cx.fill();cx.lineWidth=k;cx.strokeStyle='#fff';cx.stroke();
  }
  if(!selected)return;
  circle(x,y,r+5*k);cx.lineWidth=2*k;cx.strokeStyle='#146078';cx.stroke();
- const label='D'+(p.g||'—')+' · U'+(p.u??'—');
+ const label=(mode==='u'?'U':'D')+(val(p)||'—');
  cx.font='600 '+11*k+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';
  const width=cx.measureText(label).width+12*k,height=19*k;
  const left=Math.max(0,Math.min(cv.width-width,x+14*k)),top=Math.max(0,Math.min(cv.height-height,y-22*k));
@@ -143,11 +133,10 @@ function drawPoint(x,y,i,k){
  cx.fillStyle='#fff';cx.fillText(label,left+width/2,top+height/2);
 }
 function drawGroup(g,k){
- const {x,y,ids,d,u}=g,r=12*k;
- circle(x,y,r);cx.fillStyle='#fff';cx.fill();cx.lineWidth=1.7*k;cx.strokeStyle=URG[u]??'#687c87';cx.stroke();
- cx.fillStyle='#263746';cx.font='600 '+11*k+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';
+ const {x,y,ids,v}=g,r=11*k;
+ circle(x,y,r);cx.fillStyle=COL[v];cx.fill();cx.lineWidth=1.5*k;cx.strokeStyle='#fff';cx.stroke();
+ cx.fillStyle=INK(v);cx.font='700 '+11*k+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';
  cx.fillText(String(ids.length),x,y);
- circle(x+9*k,y+9*k,2.8*k);cx.fillStyle=COL[d];cx.fill();cx.lineWidth=k;cx.strokeStyle='#fff';cx.stroke();
 }
 function drawMk(){
  if(!last)return;
@@ -168,8 +157,8 @@ function drawMk(){
   if(i===sel){selected={x,y,ids:[i],radius:12*k};continue}
   const group=groups.find(g=>(g.x-x)**2+(g.y-y)**2<radius2);
   if(group){
-   group.ids.push(i);group.d=Math.max(group.d,p.g);group.u=Math.max(group.u,p.u??0);
-  }else groups.push({x,y,ids:[i],d:p.g,u:p.u??0});
+   group.ids.push(i);group.v=Math.max(group.v,val(p));
+  }else groups.push({x,y,ids:[i],v:val(p)});
  }
  for(const group of groups){
   if(group.ids.length===1)drawPoint(group.x,group.y,group.ids[0],k);
@@ -221,12 +210,12 @@ function show(ri,mi,group){const r=D.records[ri];sel=mi==null?-1:mi;shownGroup=n
  if(p){
   const scope=p.part||(!r.DERU.length?(p.g?'D 依描述換算':'原紀錄未評等'):r.DERU.length>1?'各欄最高值':'原紀錄');
   h+='<div class="map">位置精度：'+esc(p.acc)+'</div><div class="mk-score">'+
-   '<strong style="background:'+COL[p.g]+'33">D '+(p.g||'—')+'</strong>'+
-   '<strong class="mk-u" style="background:'+(URG[p.u]??'#9aa3ab')+'33">U '+(p.u??'—')+'</strong><span>'+esc(scope)+'</span></div>';
+   '<strong'+(mode==='g'?' class="on"':'')+' style="background:'+COL[p.g]+'40">D '+(p.g||'—')+'</strong>'+
+   '<strong'+(mode==='u'?' class="on"':'')+' style="background:'+COL[p.u||0]+'40">U '+(p.u??'—')+'</strong><span>'+esc(scope)+'</span></div>';
  }else h+='<div class="map">尚未定位到 3D（待位置示意圖對照）</div>';
  if(r.DERU.length){
   h+='<table class="deru"><tr><th>部位</th><th>D</th><th>E</th><th>R</th><th>U</th></tr>';
-  for(const d of r.DERU)h+='<tr'+(p?.part===d.部位?' class="mk-part"':'')+'><td>'+esc(d.部位)+'</td><td style="background:'+COL[d.D]+'33">'+d.D+'</td><td>'+d.E+'</td><td>'+d.R+'</td><td style="background:'+(URG[d.U]??'#9aa3ab')+'33">'+(d.U??'—')+'</td></tr>';
+  for(const d of r.DERU)h+='<tr'+(p?.part===d.部位?' class="mk-part"':'')+'><td>'+esc(d.部位)+'</td><td style="background:'+COL[d.D]+'33">'+d.D+'</td><td>'+d.E+'</td><td>'+d.R+'</td><td style="background:'+COL[d.U||0]+'33">'+(d.U??'—')+'</td></tr>';
   h+='</table>';
  }
  h+='<p><b>損壞說明</b>　'+esc(r.損壞說明||'—')+'</p>';if(r.建議維修工法)h+='<p><b>建議維修工法</b>　'+esc(r.建議維修工法)+'</p>';
@@ -240,7 +229,8 @@ function show(ri,mi,group){const r=D.records[ri];sel=mi==null?-1:mi;shownGroup=n
  }
  box.querySelectorAll('.ph img').forEach(im=>im.onclick=()=>lb(+im.dataset.i));box.scrollTop=0;box.scrollIntoView({block:'nearest'});V.draw()}
 $('mk-on').onchange=()=>V.draw();
-$('mk-min').onchange=$('mk-u-min').onchange=applyFilters;
+$('mk-min').onchange=applyFilters;
+document.querySelectorAll('input[name=mk-mode]').forEach(e=>e.onchange=()=>{mode=e.value;$('mk-leg-t').textContent=mode==='u'?'U':'D';applyFilters();if(sel>=0)show(D.markers[sel].r,sel)});
 $('mk-next').onclick=()=>{if(!order.length)return;const i=order[(order.indexOf(sel)+1)%order.length];show(D.markers[i].r,i)};
 const ul=$('mk-held');for(const ri of D.held){const r=D.records[ri],li=document.createElement('li');li.textContent=(r.構件||'—')+' '+(r.位置編號||'')+'（照片 '+r.照片.length+'）';li.onclick=()=>show(ri,null);ul.append(li)}
 window.__mk={count:D.markers.length,held:D.held.length,show};applyFilters()})();
