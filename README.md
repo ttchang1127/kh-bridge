@@ -14,6 +14,9 @@
 | 檔案 | 內容 |
 |---|---|
 | `index.html` | 單一檔案的 3D 檢視器（橋、碼頭、地形、床面、等高線） |
+| `ifc/guanhai_aim_v6_ifc4x3.ifc` | **IFC4.3 主檔**（BIM／AIM）：474 個構件，每個構件有固定編碼 AssetUID 和可信度屬性 |
+| `ifc/guanhai_aim_v6_ifc4.ifc` | IFC4 相容檔，給還不支援 IFC4.3 的軟體 |
+| `ifc/操作說明.md` | IFC 的開啟方式、結構、屬性和限制 |
 | `model/guanhai_v6_site.obj` | 碼頭、陸域和床面的 OBJ（不含橋）；單位 m，Z 往上 |
 
 ## 座標
