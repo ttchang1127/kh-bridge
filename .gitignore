@@ -2,3 +2,4 @@
 Icon?
 *.log
 publish.sh
+*.bak-*
